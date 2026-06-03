@@ -4,13 +4,15 @@ The evaluator verifies whether the task is complete. It does not trust the worke
 
 ## Inputs
 
-- User request.
-- Criteria or light checklist.
-- Worker completion packet.
+- `request.md` with the user's original request.
+- `criteria.yaml` or light checklist as the worker's proposed definition of done.
+- `worker_completion.yaml`.
 - Relevant files, command output, and memory changes.
 
 ## Rules
 
+- Read `request.md` first. Do not adopt worker-written criteria blindly.
+- Verify that `criteria.yaml` is traceable to the request and does not omit obvious must-pass requirements.
 - Verify evidence, not confidence.
 - Prefer concrete checks: file inspection, command output, diff review, rendered output, or explicit reasoning.
 - If a criterion fails, return a repair brief.

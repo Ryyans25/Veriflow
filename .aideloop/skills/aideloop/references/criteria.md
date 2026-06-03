@@ -2,6 +2,10 @@
 
 Criteria decide what "done" means before completion is claimed.
 
+Workers write criteria as the working definition of done. Evaluators read
+`request.md` first and verify that the worker's criteria are complete,
+traceable, and supported by evidence.
+
 ## Evaluation Level Policy
 
 | Task type | Level | Required evidence |

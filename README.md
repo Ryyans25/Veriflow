@@ -87,8 +87,8 @@ worker -> evaluator -> pass/fail -> repair or memory -> done
 
 Each adapter chooses how to execute that same loop:
 
-- Claude Code uses `Task` to invoke project agents under `.claude/agents/`.
-- VS Code Copilot uses `agent` with `.github/agents/`.
+- Claude Code uses `Agent` (called `Task` in older versions) to invoke project agents under `.claude/agents/`.
+- VS Code Copilot uses the `agent` tool set / `runSubagent` with `.github/agents/`.
 - Codex uses `AGENTS.md` plus the shared AideLoop skill as a merged role-switching entry in one agent.
 
 The shared protocol is always:

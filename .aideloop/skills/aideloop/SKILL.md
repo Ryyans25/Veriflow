@@ -62,6 +62,8 @@ When an episode is needed, create one with:
 scripts/aideloop episode new --level full "user request"
 ```
 
+Pass the user's request as completely as possible so `request.md` preserves the original task for evaluator review.
+
 ### 4. Do The Work
 
 Complete the task as directly as possible. Keep edits scoped.
@@ -85,8 +87,8 @@ For `light`, run the checklist yourself and report any uncertainty.
 
 For `full`, run an evaluator pass using `references/evaluator.md`. The evaluator verifies evidence, not the worker's confidence.
 
-- Claude Code: the worker uses `Task` to invoke `aideloop-evaluator`.
-- VS Code Copilot: the worker uses `agent` to invoke `aideloop-evaluator`.
+- Claude Code: the worker uses `Agent` (called `Task` in older versions) to invoke `aideloop-evaluator`.
+- VS Code Copilot: the worker uses the `agent` tool set / `runSubagent` to invoke `aideloop-evaluator`.
 - Codex or other single-agent hosts: run the evaluator pass in the current thread.
 
 If evaluation fails, repair the failed criteria before finalizing.

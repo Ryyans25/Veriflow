@@ -13,12 +13,13 @@ If the `agent` tool is unavailable, report an AideLoop routing blocker instead o
 For non-trivial tasks:
 
 1. Create or use an episode with `scripts/aideloop episode new --level full "user request"`.
-2. Define criteria in `criteria.yaml` before claiming completion.
-3. Do the work and update `worker_completion.yaml` with changed files, commands, evidence, and risks.
-4. Call `agent` with `agentName: "aideloop-evaluator"` and pass the current episode for evidence review.
-5. If evaluation fails, repair the failed criteria and call evaluator again.
-6. If evaluation passes and memory candidates exist, call `agent` with `agentName: "aideloop-memory-maintainer"`.
-7. If evaluation passes and there are no memory candidates, finish.
+2. Create or update a visible todo plan before implementation edits. If the `todo` tool is unavailable, write a short `Plan` section before implementation edits.
+3. Define criteria in `criteria.yaml` before claiming completion.
+4. Do the work and update `worker_completion.yaml` with changed files, commands, evidence, and risks.
+5. Call the `agent` tool set with `agentName: "aideloop-evaluator"` and pass the current episode for evidence review.
+6. If evaluation fails, repair the failed criteria and call evaluator again.
+7. If evaluation passes and memory candidates exist, call the `agent` tool set with `agentName: "aideloop-memory-maintainer"`.
+8. If evaluation passes and there are no memory candidates, finish.
 
 The task is incomplete until evaluator returns `pass`.
 
